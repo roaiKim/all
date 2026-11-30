@@ -1,0 +1,36 @@
+.rosen-container {
+  position: relative;
+  width: fit-content;
+}
+
+.rosen-template-html {
+  display: none;
+
+  &.active {
+    display: block;
+    /* [rect-next 改动] ghost 使用 page 坐标，fixed 会随滚动偏移，改成 absolute；同时不拦截鼠标事件 */
+    position: absolute;
+    z-index: 9999;
+    pointer-events: none;
+    border: 1px solid red;
+  }
+}
+
+.rosen-item {
+  width: fit-content;
+
+  &.is-draging {
+    opacity: 0.25;
+  }
+
+  &.is-move {
+    position: absolute;
+
+    > * {
+      width: 100%;
+      height: 100%;
+      /* [rect-next 改动] border 算进 item 宽高，避免视觉尺寸比 state 宽高大 */
+      box-sizing: border-box;
+    }
+  }
+}

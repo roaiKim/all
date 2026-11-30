@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import Rect from "../src/rect";
+import Rect from "../src/rect-next";
 
 function injectRootContainer(): HTMLElement {
     const rootContainer = document.createElement("div");
